@@ -1,0 +1,330 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f4f4f4;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header container flex */
+header .container {
+  display: flex;
+  justify-content: space-between; /* Logo left, hamburger right */
+  align-items: center;
+  padding: 1rem 20px;
+}
+
+/* Nav links for desktop */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none; /* hidden on desktop */
+  flex-direction: column;
+  cursor: pointer;
+  order: 2; /* ensures it's after the logo in the flex */
+}
+
+/* Show hamburger on mobile */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    right: 0;               /* align menu to right */
+    width: 250px;           /* menu width */
+    height: calc(100vh - 80px);
+    background-color: #fff;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 150px 0 100px;
+  text-align: center;
+  margin-top: 80px; /* Account for fixed header */
+}
+
+.hero-content h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content span {
+  color: #ffd700;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #ffd700;
+  color: #333;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #e6c200;
+}
+
+/* Portfolio Section */
+.portfolio {
+  padding: 5rem 0;
+  background-color: #fff;
+}
+
+.portfolio h2 {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #333;
+  text-align: center;
+  font-weight: bold;
+}
+
+.category {
+  margin-bottom: 3rem;
+}
+
+.category h3 {
+  font-size: 1.5rem;
+  color: #007bff;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* General Portfolio Images */
+/* General images in portfolio */
+.gallery img {
+  width: 300px;       /* fixed width */
+  height: 300px;      /* fixed height */
+  object-fit: cover;  /* crop without distortion */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Specific sizes */
+.poster, .flyer, .visiting-card, .edit {
+  width: 250px;
+  height: 250px;
+}
+
+.identity-card {
+  width: 200px;
+  height: 250px;
+}
+
+.brochure {
+  width: 350px;
+  height: 300px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .poster, .flyer, .visiting-card, .edit {
+    width: 200px;
+    height: 200px;
+  }
+
+  .identity-card {
+    width: 150px;
+    height: 187px;
+  }
+
+  .brochure {
+    width: 250px;
+    height: 214px;
+  }
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Specific sizing for identity cards and brochures */
+.gallery img[alt*="ID"] {
+  width: 200px;
+  height: 250px;
+  object-fit: cover;
+}
+
+.gallery img[alt*="Brochure"] {
+  width: 350px;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* About Section */
+.about {
+  background-color: #f8f9fa;
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.about p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* Contact Section */
+.contact {
+  background-color: #333;
+  color: #fff;
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.contact p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.contact-info p {
+  margin: 0.5rem 0;
+}
+
+.contact-info a {
+  color: #ffd700;
+  text-decoration: none;
+}
+
+/* Footer */
+footer {
+  background-color: #222;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    right: 0;
+    height: 100vh;
+    top: 80px;
+    background-color: #fff;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in;
+  }
+
+  .nav-links li {
+    margin: 2rem 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .portfolio h2 {
+    font-size: 2rem;
+  }
+
+  .gallery {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gallery img[alt*="ID"] {
+    width: 150px;
+    height: 187px;
+  }
+
+  .gallery img[alt*="Brochure"] {
+    width: 250px;
+    height: 214px;
+  }
+
+  .about h2,
+  .contact h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Active Hamburger Menu */
+.nav-links.active {
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .gallery img {
+    width: 200px;
+    height: 200px;
+  }
+}

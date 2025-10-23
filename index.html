@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graphic Designer Portfolio - Shahnul Akthar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for Modern Theming */
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #00d4ff;
+      --text-color: #333;
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      box-shadow: var(--shadow);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 30px;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      align-items: center;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+      margin: 0;
+    }
+    nav ul li a {
+      color: var(--text-color);
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+      padding: 10px 0;
+      transition: var(--transition);
+      font-size: 1.1rem;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+    nav ul li a:hover {
+      color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+
+    /* Logo */
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      margin-left: 20px;
+    }
+    .hamburger span {
+      display: block;
+      width: 30px;
+      height: 3px;
+      background: var(--text-color);
+      border-radius: 3px;
+      transition: var(--transition);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .header-container {
+        justify-content: space-between;
+        padding: 15px 20px;
+      }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        width: 280px;
+        padding: 25px;
+        box-shadow: var(--shadow);
+        gap: 25px;
+        border-radius: 0 0 15px 15px;
+      }
+      nav ul.active {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 250px 20px 180px;
+      margin-top: 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+      opacity: 0.3;
+      animation: float 20s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+    .hero h2 span {
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.4rem;
+      margin-bottom: 3rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+    .btn {
+      padding: 18px 40px;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: var(--transition);
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+    .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Portfolio */
+    .portfolio {
+      padding: 120px 20px;
+      background: var(--bg-color);
+      position: relative;
+    }
+    .portfolio::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+    }
+    .portfolio h2 {
+      text-align: center;
+      margin-bottom: 80px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.2rem;
+      color: var(--text-color);
+      font-weight: 700;
+      animation: fadeInUp 1s ease-out;
+    }
+    .category h3 {
+      margin-bottom: 40px;
+      color: var(--primary-color);
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      animation: fadeInUp 1s ease-out;
+    }
+    .category h3::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      border-radius: 2px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 40px;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      background: var(--card-bg);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-item:hover {
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      transform: translateY(-10px);
+    }
+    .get-link-btn {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 20px;
+      background: rgba(102, 126, 234, 0.95);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: var(--transition);
+      box-shadow: 0 6px 15px rgba(102, 126, 234, 0.3);
+    }
+    .get-link-btn::before {
+      content: '🔗 ';
+      margin-right: 8px;
+    }
+    .gallery-item:hover .get-link-btn {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-5px);
+    }
+
+    /* Specific Image Sizes */
+    .gallery-item img[alt*="Poster"] { height: 380px; }
+    .gallery-item img[alt*="Flyer"] { height: 300px; }
+    .gallery-item img[alt*="Card"] { height: 220px; }
+    .gallery-item img[alt*="Edit"] { height: 380px; }
+    .gallery-item img[alt*="ID"] { width: 300px; height: 300px; }
+    .gallery-item img[alt*="Brochure"] { width: 380px; height: 380px; }
+
+    /* About Section */
+    .about {
+      padding: 120px 20px;
+      background: var(--card-bg);
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.05);
+    }
+    .about h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.2rem;
+      margin-bottom: 40px;
+      color: var(--text-color);
+      font-weight: 700;
+      animation: fadeInUp 1s ease-out;
+    }
+    .about p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      color: #666;
+      line-height: 1.8;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 120px 20px;
+      text-align: center;
+      background: var(--bg-color);
+      position: relative;
+    }
+    .contact h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.2rem;
+      margin-bottom: 40px;
+      color: var(--text-color);
+      font-weight: 700;
+      animation: fadeInUp 1s ease-out;
+    }
+    .contact p {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      color: #666;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+    .contact a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .contact a:hover {
+      color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: var(--text-color);
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 180px 20px 120px;
+      }
+      .hero h2 {
+        font-size: 2.8rem;
+      }
+      .hero p {
+        font-size: 1.2rem;
+      }
+      .portfolio h2 {
+        font-size: 2.5rem;
+      }
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .about h2, .contact h2 {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <nav>
+        <ul id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+      <h3 class="logo">SHAHNUL AKTHAR</h3>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h2>I'm a <span>Graphic Designer</span></h2>
+    <p>Creating impactful visuals that tell your brand’s story with modern flair and creativity.</p>
+    <a href="#portfolio" class="btn">View My Work</a>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio container">
+    <h2>My Works</h2>
+    <div class="category">
+      <h3>Poster Designs</h3>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="assets/img/Generated Image October 19, 2025 - 2_22PM.png" alt="Poster 1">
+          <a href="assets/img/Generated Image October 19, 2025 - 2_22PM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/img/Generated Image October 20, 2025 - 9_09AM.png" alt="Poster 2">
+          <a href="assets/img/Generated Image October 20, 2025 - 9_09AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+         <div class="gallery-item">
+          <img src="assets/img/Generated Image October 20, 2025 - 9_10AM.png" alt="Poster 2">
+          <a href="assets/img/Generated Image October 20, 2025 - 9_10AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+        <div class="gallery-item">
+          <img src="assets/img/Generated Image October 22, 2025 - 11_25AM.png" alt="Poster 3">
+          <a href="assets/img/Generated Image October 22, 2025 - 11_25AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+         <div class="gallery-item">
+          <img src="assets/img/Generated Image October 22, 2025 - 11_27AM.png" alt="Poster 3">
+          <a href="assets/img/Generated Image October 22, 2025 - 11_27AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+
+        <div class="gallery-item">
+          <img src="assets/img/Generated Image October 20, 2025 - 9_14AM.png" alt="Poster 4">
+          <a href="assets/img/Generated Image October 20, 2025 - 9_14AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flyers -->
+    <div class="category">
+      <h3>Flyers</h3>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="assets/fly/Generated Image October 20, 2025 - 1_47PM.png" alt="Flyer 1"
+               style="width:370px; height:427px; object-fit:cover;">
+          <a href="assets/fly/Generated Image October 20, 2025 - 1_47PM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/fly/Generated Image October 20, 2025 - 1_51PM.png" alt="Flyer 2"
+          style="width:370px; height:427px; object-fit:cover;">
+          <a href="assets/fly/Generated Image October 20, 2025 - 1_51PM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+         <div class="gallery-item">
+          <img src="assets/fly/Generated Image October 22, 2025 - 11_21AM.png" alt="Flyer 2"
+               style="width:370px; height:427px; object-fit:cover;">
+          <a href="assets/fly/Generated Image October 22, 2025 - 11_21AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+                 <div class="gallery-item">
+          <img src="assets/fly/Generated Image October 22, 2025 - 11_22AM.png" alt="Flyer 2">
+          <a href="assets/fly/Generated Image October 22, 2025 - 11_22AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+        <div class="gallery-item">
+          <img src="assets/fly/Generated Image October 20, 2025 - 1_55PM.png" alt="Flyer 3">
+          <a href="assets/fly/Generated Image October 20, 2025 - 1_55PM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visiting Cards -->
+    <div class="category">
+      <h3>Visiting Cards</h3>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="assets/vc/Generated Image October 20, 2025 - 9_56AM.png" alt="Card 1">
+          <a href="assets/vc/Generated Image October 20, 2025 - 9_56AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/vc/Generated Image October 20, 2025 - 10_12AM.png" alt="Card 2">
+          <a href="assets/vc/Generated Image October 20, 2025 - 10_12AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+          <div class="gallery-item">
+          <img src="assets/vc/Generated Image October 22, 2025 - 11_36AM.png" alt="Card 2">
+          <a href="assets/vc/Generated Image October 22, 2025 - 11_36AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+           <div class="gallery-item">
+          <img src="assets/vc/Generated Image October 22, 2025 - 11_37AM.png" alt="Card 2">
+          <a href="assets/vc/Generated Image October 22, 2025 - 11_37AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+
+        <div class="gallery-item">
+          <img src="assets/vc/Generated Image October 20, 2025 - 10_27AM.png" alt="Card 3">
+          <a href="assets/vc/Generated Image October 20, 2025 - 10_27AM.png" target="_blank" class="get-link-btn">View</a>
+        </div>
+      </div>
+    </div>
+
+
+  <!-- Image Manipulation -->
+  <div class="category">
+    <h3>Image Manipulation</h3>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="assets/im/Generated Image October 19, 2025 - 2_23PM.png" alt="Edit 1"
+             style="width:370px; height:427px; object-fit:cover;">
+        <a href="assets/im/Generated Image October 19, 2025 - 2_23PM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+        <div class="gallery-item">
+        <img src="assets/im/Generated Image October 22, 2025 - 6_50PM.png" alt="Edit 1"
+             style="width:370px; height:427px; object-fit:cover;">
+        <a href="assets/im/Generated Image October 22, 2025 - 6_50PM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+
+        <div class="gallery-item">
+        <img src="assets/im/Generated Image October 22, 2025 - 6_51PM.png" alt="Edit 1"
+             style="width:370px; height:427px; object-fit:cover;">
+        <a href="assets/im/Generated Image October 22, 2025 - 6_51PM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+      <div class="gallery-item">
+        <img src="assets/im/Generated Image October 19, 2025 - 6_55PM.png" alt="Edit 2"
+             style="width:370px; height:427px; object-fit:cover;">
+        <a href="assets/im/Generated Image October 19, 2025 - 6_55PM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Identity Cards -->
+  <div class="category mb-5">
+    <h3>Identity Cards</h3>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="assets/ic/Generated Image October 20, 2025 - 1_42PM.png" alt="ID 1" style="width:370px; height:427px;">
+        <a href="assets/ic/Generated Image October 20, 2025 - 1_42PM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+            <div class="gallery-item">
+        <img src="assets/ic/Generated Image October 22, 2025 - 11_28AM.png" alt="ID 1" style="width:370px; height:430px;">
+        <a href="assets/ic/Generated Image October 22, 2025 - 11_28AM.png" target="_blank" class="get-link-btn">Viewk</a>
+      </div>
+
+                  <div class="gallery-item">
+        <img src="assets/ic/Generated Image October 22, 2025 - 11_30AM.png" alt="ID 1" style="width:370px; height:430px;">
+        <a href="assets/ic/Generated Image October 22, 2025 - 11_30AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+                        <div class="gallery-item">
+        <img src="assets/ic/Generated Image October 22, 2025 - 11_33AM.png" alt="ID 1" style="width:370px; height:430px;">
+        <a href="assets/ic/Generated Image October 22, 2025 - 11_33AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+      <div class="gallery-item">
+        <img src="assets/ic/Generated Image October 20, 2025 - 1_45PM.png" alt="ID 2" style="width:370px; height:427px;">
+        <a href="assets/ic/Generated Image October 20, 2025 - 1_45PM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brochures -->
+  <div class="category mb-5">
+    <h3>Brochures</h3>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="assets/br/Generated Image October 20, 2025 - 1_54PM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/br/Generated Image October 20, 2025 - 1_54PM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+      <div class="gallery-item">
+        <img src="assets/br/Generated Image October 22, 2025 - 11_16AM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/br/Generated Image October 22, 2025 - 11_16AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+           <div class="gallery-item">
+        <img src="assets/br/Generated Image October 22, 2025 - 6_47PM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/br/Generated Image October 22, 2025 - 6_47PM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+       <div class="gallery-item">
+        <img src="assets/br/Generated Image October 22, 2025 - 11_17AM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/br/Generated Image October 22, 2025 - 11_17AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+    </div>
+  </div>
+
+      <!-- Logos -->
+  <div class="category mb-5">
+    <h3>Logo Designs</h3>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="assets/lg/Generated Image October 22, 2025 - 9_35AM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/lg/Generated Image October 22, 2025 - 9_35AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+      <div class="gallery-item">
+        <img src="assets/lg/Generated Image October 22, 2025 - 9_36AM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/lg/Generated Image October 22, 2025 - 9_36AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+      <div class="gallery-item">
+        <img src="assets/lg/Generated Image October 22, 2025 - 9_37AM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/lg/Generated Image October 22, 2025 - 9_37AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+      <div class="gallery-item">
+        <img src="assets/lg/Generated Image October 22, 2025 - 9_38AM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/lg/Generated Image October 22, 2025 - 9_38AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+       <div class="gallery-item">
+        <img src="assets/lg/Generated Image October 22, 2025 - 9_39AM.png" alt="Brochure 1" style="width:370px; height:427px;">
+        <a href="assets/lg/Generated Image October 22, 2025 - 9_39AM.png" target="_blank" class="get-link-btn">View</a>
+      </div>
+
+    </div>
+  </div>
+
+
+</section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>Hello! I'm Shahnul, a passionate Graphic Designer who loves creating clean, modern, and meaningful designs. From branding to social media graphics, I aim to make visuals that connect with audiences.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:shahnulakthart@gmail.com">shahnulakthart@gmail.com</a></p>
+    <p>Download Portfolio PDF: <a href="https://drive.google.com/file/d/1YzWinePRO6IiPDo52IKXNzH40FMm_QW-/view?usp=sharing">Drive Link</a></p>
+    <p>Phone: +91 7306019024</p>
+    <p>Website: <a href="https://shahnul12345.github.io/www.shahnul.com/">www.shahnul.com</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Shahnul Akthar | All Rights Reserved</p>
+  </footer>
+
+  <script>
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+  </script>
+</body>
+</html>
